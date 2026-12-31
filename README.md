@@ -1,4 +1,4 @@
-<svg xmlns="http://w3.org" viewBox="0 0 960 360" width="960" height="360">
+![M5Stack Unit Scroll Linux HID Daemon](banner.svg)
 
 # M5Stack Unit Scroll Linux HID Daemon (`scrollknob_u2if`)
 
