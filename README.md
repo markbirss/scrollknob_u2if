@@ -2,6 +2,7 @@
 
 # M5Stack Unit Scroll Linux HID Daemon (`scrollknob_u2if`)
 
+
 Turn an **M5Stack Unit Scroll** (`0x40`) connected to a **Waveshare RP2040-Zero** running [adafruit/u2if](https://github.com) into a plug-and-play **Linux Mouse Wheel + Left-Click Button** (`BTN_LEFT`) via `/dev/uinput`.
 
 * **200 Hz Polling:** Low-latency vertical scrolling (`REL_WHEEL`) and instant left-click (`BTN_LEFT`) across X11 and Wayland.
