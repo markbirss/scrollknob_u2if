@@ -72,13 +72,12 @@ Turn an **M5Stack Unit Scroll** (`0x40`) connected to a **Waveshare RP2040-Zero*
 
 ## 6. Controls & LED Reference
 
-| State / Action | HID Event Emitted | Unit Scroll & RP2040-Zero LEDs |
-| :--- | :--- | :--- |
-| **Scanning / Disconnected** | None (retries every 1s) | Solid **Red** (`120, 0, 0`) |
-| **Connected & Idle** | None (`200 Hz` polling) | Dim **Purple** (`35, 0, 55`) |
-| **Rotate Wheel Up / Down** | `REL_WHEEL` (`+1` / `-1`) | Bright **Violet** flash (`180, 0, 255`) |
-| **Press / Hold Wheel** | `BTN_LEFT` (`1` / `0`) | Solid **Amber** (`255, 150, 0`) |
-| **Unplug / Service Stop** | Destroys `/dev/uinput` device | **Off** (`0, 0, 0`) |
+* **Scanning / Disconnected:** No HID events emitted (retries every 1s) — Unit Scroll LED stays **off** until connected.
+* **Connected & Idle:** No HID events emitted (`200 Hz` polling) — Unit Scroll LED glows **dim purple** (`35, 0, 55`).
+* **Rotate Wheel Up / Down:** Emits `REL_WHEEL` (`+1` / `-1`) — Unit Scroll LED flashes **bright violet** (`180, 0, 255`).
+* **Press / Hold Wheel:** Emits `BTN_LEFT` (`1` / `0`) — Unit Scroll LED glows **solid amber** (`255, 150, 0`).
+* **Unplug / Service Stop:** Removes `/dev/uinput` device — Unit Scroll LED turns **off** (`0, 0, 0`).
+
 
 
 ```
