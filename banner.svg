@@ -1,0 +1,107 @@
+<svg xmlns="http://w3.org" viewBox="0 0 960 360" width="960" height="360">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <radialGradient id="ledGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#9333ea" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#9333ea" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="960" height="360" rx="16" fill="url(#bgGrad)"/>
+  <rect x="8" y="8" width="944" height="344" rx="12" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <text x="480" y="42" font-family="sans-serif" font-size="22" font-weight="700" fill="#f8fafc" text-anchor="middle">
+    scrollknob_u2if — M5Stack Unit Scroll Linux HID Wheel
+  </text>
+  <text x="480" y="64" font-family="monospace" font-size="13" fill="#94a3b8" text-anchor="middle">
+    RP2040-Zero (u2if 0xCAFE:0x4005) • I2C0 (GP4/GP5 @ 0x40) • /dev/uinput (REL_WHEEL + BTN_LEFT)
+  </text>
+
+  <g transform="translate(55, 95)">
+    <rect x="0" y="18" width="160" height="195" rx="12" fill="#0d9488" stroke="#14b8a6" stroke-width="2"/>
+    <rect x="46" y="0" width="68" height="28" rx="6" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+    <rect x="52" y="78" width="56" height="56" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+    <text x="80" y="103" font-family="monospace" font-size="10" font-weight="bold" fill="#e2e8f0" text-anchor="middle">RP2040</text>
+    <text x="80" y="117" font-family="monospace" font-size="9" fill="#5eead4" text-anchor="middle">u2if</text>
+
+    <circle cx="12" cy="42" r="4.5" fill="#ef4444" stroke="#fef2f2" stroke-width="1.5"/>
+    <text x="23" y="46" font-family="monospace" font-size="10" font-weight="bold" fill="#ffffff">5V</text>
+    <circle cx="12" cy="64" r="4.5" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="23" y="68" font-family="monospace" font-size="10" font-weight="bold" fill="#e2e8f0">GND</text>
+
+    <circle cx="148" cy="126" r="4.5" fill="#eab308" stroke="#fefce8" stroke-width="1.5"/>
+    <text x="137" y="130" font-family="monospace" font-size="10" font-weight="bold" fill="#fef08a" text-anchor="end">GP4</text>
+    <circle cx="148" cy="148" r="4.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="137" y="152" font-family="monospace" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">GP5</text>
+
+    <text x="80" y="234" font-family="sans-serif" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">RP2040-Zero</text>
+  </g>
+
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M 67 137 C 20 137, 20 278, 255 278 L 355 278" stroke="#ef4444"/>
+    <path d="M 67 159 C 32 159, 32 262, 255 262 L 355 262" stroke="#475569"/>
+    <path d="M 203 221 C 275 221, 285 246, 355 246" stroke="#eab308"/>
+    <path d="M 203 243 C 275 243, 285 230, 355 230" stroke="#f8fafc"/>
+  </g>
+
+  <g transform="translate(232, 130)">
+    <rect x="0" y="0" width="112" height="78" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <text x="56" y="16" font-family="monospace" font-size="10" font-weight="bold" fill="#94a3b8" text-anchor="middle">I2C0 GROVE</text>
+    <text x="12" y="32" font-family="monospace" font-size="10" fill="#f8fafc">SCL → GP5</text>
+    <text x="12" y="46" font-family="monospace" font-size="10" fill="#facc15">SDA → GP4</text>
+    <text x="12" y="60" font-family="monospace" font-size="10" fill="#cbd5e1">GND → GND</text>
+    <text x="12" y="74" font-family="monospace" font-size="10" fill="#f87171">5V  → 5V</text>
+  </g>
+
+  <g transform="translate(355, 100)">
+    <rect x="0" y="0" width="170" height="205" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <circle cx="28" cy="142" r="11" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="142" cy="142" r="11" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="52" y="18" width="66" height="106" rx="10" fill="#1e293b"/>
+    <rect x="58" y="23" width="54" height="96" rx="8" fill="#e11d48" stroke="#be123c" stroke-width="2"/>
+    <g stroke="#9f1239" stroke-width="2.5">
+      <line x1="63" y1="36" x2="107" y2="36"/>
+      <line x1="63" y1="54" x2="107" y2="54"/>
+      <line x1="63" y1="72" x2="107" y2="72"/>
+      <line x1="63" y1="90" x2="107" y2="90"/>
+      <line x1="63" y1="108" x2="107" y2="108"/>
+    </g>
+    <circle cx="140" cy="68" r="22" fill="url(#ledGlow)"/>
+    <circle cx="140" cy="68" r="5" fill="#d8b4fe" stroke="#9333ea" stroke-width="1.5"/>
+    <rect x="56" y="164" width="58" height="34" rx="4" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
+    <text x="85" y="229" font-family="sans-serif" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">M5Stack Unit Scroll (0x40)</text>
+  </g>
+
+  <g transform="translate(542, 185)">
+    <line x1="0" y1="15" x2="78" y2="15" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 4"/>
+    <polygon points="78,8 92,15 78,22" fill="#38bdf8"/>
+    <text x="44" y="4" font-family="monospace" font-size="11" font-weight="bold" fill="#38bdf8" text-anchor="middle">uinput</text>
+    <text x="44" y="34" font-family="monospace" font-size="10" fill="#94a3b8" text-anchor="middle">200 Hz</text>
+  </g>
+
+  <g transform="translate(650, 95)">
+    <rect x="0" y="0" width="250" height="168" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2.5"/>
+    <rect x="10" y="10" width="230" height="142" rx="6" fill="#0f172a"/>
+    <rect x="10" y="10" width="230" height="22" rx="6" fill="#334155"/>
+    <circle cx="22" cy="21" r="3.5" fill="#ef4444"/>
+    <circle cx="33" cy="21" r="3.5" fill="#eab308"/>
+    <circle cx="44" cy="21" r="3.5" fill="#22c55e"/>
+    <text x="128" y="24" font-family="monospace" font-size="8" fill="#94a3b8" text-anchor="middle">Linux Desktop (X11 / Wayland)</text>
+    <rect x="24" y="44" width="120" height="10" rx="3" fill="#38bdf8" opacity="0.85"/>
+    <rect x="24" y="62" width="175" height="7" rx="2" fill="#475569"/>
+    <rect x="24" y="75" width="160" height="7" rx="2" fill="#475569"/>
+    <rect x="224" y="38" width="8" height="108" rx="4" fill="#1e293b"/>
+    <rect x="224" y="58" width="8" height="38" rx="4" fill="#a855f7"/>
+    <rect x="24" y="100" width="84" height="18" rx="4" fill="#1e1b4b" stroke="#8b5cf6" stroke-width="1"/>
+    <text x="66" y="112" font-family="monospace" font-size="9" font-weight="bold" fill="#c4b5fd" text-anchor="middle">REL_WHEEL</text>
+    <rect x="116" y="100" width="84" height="18" rx="4" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
+    <text x="158" y="112" font-family="monospace" font-size="9" font-weight="bold" fill="#fcd34d" text-anchor="middle">BTN_LEFT</text>
+    <rect x="108" y="168" width="34" height="24" fill="#475569"/>
+    <rect x="82" y="190" width="86" height="8" rx="4" fill="#64748b"/>
+    <text x="125" y="234" font-family="sans-serif" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">Linux HID Mouse Wheel</text>
+  </g>
+</svg>
