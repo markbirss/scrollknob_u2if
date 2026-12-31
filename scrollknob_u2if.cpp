@@ -17,13 +17,7 @@ constexpr uint8_t  HID_REPORT_ID       = 0x00;
 constexpr uint8_t  U2IF_I2C0_INIT      = 0x80;
 constexpr uint8_t  U2IF_I2C0_WRITE     = 0x82;
 constexpr uint8_t  U2IF_I2C0_READ      = 0x83;
-
-constexpr uint8_t  U2IF_WS2812_INIT    = 0xB0;
-constexpr uint8_t  U2IF_WS2812_WRITE   = 0xB1;
 constexpr uint8_t  U2IF_OK             = 0x01;
-
-// RP2040-Zero onboard WS2812 RGB LED is GP16
-constexpr uint8_t  RP2040_ZERO_LED_PIN = 16;
 
 // M5Stack Unit Scroll Registers
 constexpr uint8_t  DEFAULT_SCROLL_ADDR = 0x40;
@@ -35,30 +29,6 @@ constexpr uint8_t  REG_FW_VERSION      = 0xFE;
 
 static volatile bool running = true;
 void handleSigint(int) { running = false; }
-
-void initZeroLED(hid_device* dev, uint8_t pin = RP2040_ZERO_LED_PIN) {
-    uint8_t pkt[65] = {0};
-    pkt[0] = HID_REPORT_ID;
-    pkt[1] = U2IF_WS2812_INIT;
-    pkt[2] = pin;
-    hid_write(dev, pkt, sizeof(pkt));
-    uint8_t resp[64] = {0};
-    hid_read_timeout(dev, resp, sizeof(resp), 100);
-}
-
-void setZeroLED(hid_device* dev, uint8_t r, uint8_t g, uint8_t b) {
-    uint8_t pkt[65] = {0};
-    pkt[0] = HID_REPORT_ID;
-    pkt[1] = U2IF_WS2812_WRITE;
-    pkt[2] = 0x03;
-    pkt[3] = 0x00;
-    pkt[4] = g; // WS2812 GRB byte order
-    pkt[5] = r;
-    pkt[6] = b;
-    hid_write(dev, pkt, sizeof(pkt));
-    uint8_t resp[64] = {0};
-    hid_read_timeout(dev, resp, sizeof(resp), 100);
-}
 
 bool u2ifI2c0Init(hid_device* dev, uint32_t baud = 100000) {
     uint8_t pkt[65] = {0};
@@ -115,10 +85,9 @@ bool u2ifI2c0ReadReg(hid_device* dev, uint8_t addr, uint8_t reg, uint8_t* data, 
     return true;
 }
 
-void setBothRGB(hid_device* dev, uint8_t addr, uint8_t r, uint8_t g, uint8_t b) {
+void setScrollRGB(hid_device* dev, uint8_t addr, uint8_t r, uint8_t g, uint8_t b) {
     uint8_t rgb[3] = {r, g, b};
     u2ifI2c0Write(dev, addr, REG_RGB, rgb, 3);
-    setZeroLED(dev, r, g, b);
 }
 
 void emitEvent(int ufd, uint16_t type, uint16_t code, int32_t value) {
@@ -170,19 +139,15 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    initZeroLED(dev, RP2040_ZERO_LED_PIN);
-    setZeroLED(dev, 120, 0, 0);
     u2ifI2c0Init(dev, 100000);
 
     uint8_t fwVer = 0;
     while (running && !u2ifI2c0ReadReg(dev, scrollAddr, REG_FW_VERSION, &fwVer, 1)) {
         std::printf("Unit Scroll (0x%02X) not found on I2C0 (GP4/GP5). Retrying...\n", scrollAddr);
-        setZeroLED(dev, 120, 0, 0);
         sleep(1);
     }
 
     if (!running) {
-        setZeroLED(dev, 0, 0, 0);
         hid_close(dev);
         hid_exit();
         return 0;
@@ -192,7 +157,6 @@ int main(int argc, char** argv) {
 
     int ufd = setupUinputWheel();
     if (ufd < 0) {
-        setZeroLED(dev, 0, 0, 0);
         hid_close(dev);
         hid_exit();
         return 1;
@@ -200,7 +164,7 @@ int main(int argc, char** argv) {
 
     uint8_t rst = 1;
     u2ifI2c0Write(dev, scrollAddr, REG_RESET, &rst, 1);
-    setBothRGB(dev, scrollAddr, 35, 0, 55);
+    setScrollRGB(dev, scrollAddr, 35, 0, 55);
 
     int16_t lastEnc = 0;
     bool encInit = false;
@@ -230,8 +194,8 @@ int main(int argc, char** argv) {
                 emitEvent(ufd, EV_SYN, SYN_REPORT, 0);
                 prevPressed = pressed;
 
-                if (pressed) setBothRGB(dev, scrollAddr, 255, 150, 0);
-                else         setBothRGB(dev, scrollAddr, 35, 0, 55);
+                if (pressed) setScrollRGB(dev, scrollAddr, 255, 150, 0);
+                else         setScrollRGB(dev, scrollAddr, 35, 0, 55);
             }
         }
 
@@ -239,21 +203,21 @@ int main(int argc, char** argv) {
             emitEvent(ufd, EV_REL, REL_WHEEL, step);
             emitEvent(ufd, EV_SYN, SYN_REPORT, 0);
 
-            setBothRGB(dev, scrollAddr, 180, 0, 255);
+            setScrollRGB(dev, scrollAddr, 180, 0, 255);
             ledFlashTimer = 10;
         }
 
         if (ledFlashTimer > 0) {
             ledFlashTimer--;
             if (ledFlashTimer == 0 && !prevPressed) {
-                setBothRGB(dev, scrollAddr, 35, 0, 55);
+                setScrollRGB(dev, scrollAddr, 35, 0, 55);
             }
         }
 
         usleep(5000); // 200 Hz polling
     }
 
-    setBothRGB(dev, scrollAddr, 0, 0, 0);
+    setScrollRGB(dev, scrollAddr, 0, 0, 0);
     ioctl(ufd, UI_DEV_DESTROY);
     close(ufd);
     hid_close(dev);
