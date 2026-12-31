@@ -79,3 +79,26 @@ Turn an **M5Stack Unit Scroll** (`0x40`) connected to a **Waveshare RP2040-Zero*
 | **Rotate Wheel Up / Down** | `REL_WHEEL` (`+1` / `-1`) | Bright **Violet** flash (`180, 0, 255`) |
 | **Press / Hold Wheel** | `BTN_LEFT` (`1` / `0`) | Solid **Amber** (`255, 150, 0`) |
 | **Unplug / Service Stop** | Destroys `/dev/uinput` device | **Off** (`0, 0, 0`) |
+
+
+```
+# 1. Clone your repository
+cd ~
+rm -rf scrollknob_u2if
+git clone https://github.com/markbirss/scrollknob_u2if.git
+cd scrollknob_u2if
+
+# 2. Clean build with strict compiler warnings
+make clean
+make CXXFLAGS="-O2 -Wall -Wextra -Werror"
+
+# 3. Install to /usr/local/bin and start the systemd service
+sudo systemctl stop scrollknob-u2if.service 2>/dev/null || true
+sudo make install
+sudo modprobe uinput
+sudo systemctl start scrollknob-u2if.service
+
+# 4. Confirm it is active and running
+systemctl status scrollknob-u2if.service --no-pager
+
+```
