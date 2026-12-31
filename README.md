@@ -1,12 +1,10 @@
+<img width="960" height="360" alt="banner" src="https://github.com/user-attachments/assets/5ac93c18-c0c1-436f-a745-d6c25d883bac" />
+
 <img width="800" height="800" alt="image" src="https://github.com/user-attachments/assets/914c6e5b-a9ec-4bc2-b389-042a9477a7f1" />
 
 <img width="520" alt="image" alt="image" src="https://github.com/user-attachments/assets/e5343602-4867-4d1c-9e2f-10adc4b9f9ff" />
 
-<img width="960" height="360" alt="banner" src="https://github.com/user-attachments/assets/5ac93c18-c0c1-436f-a745-d6c25d883bac" />
-
-
 # M5Stack Unit Scroll Linux HID Daemon (`scrollknob_u2if`)
-
 
 Turn an **M5Stack Unit Scroll** (`0x40`) connected to a **Waveshare RP2040-Zero** running [adafruit/u2if](https://github.com) into a plug-and-play **Linux Mouse Wheel + Left-Click Button** (`BTN_LEFT`) via `/dev/uinput`.
 
