@@ -84,7 +84,17 @@ Turn an **M5Stack Unit Scroll** (`0x40`) connected to a **Waveshare RP2040-Zero*
 * **Press / Hold Wheel:** Emits `BTN_LEFT` (`1` / `0`) — Unit Scroll LED glows **solid amber** (`255, 150, 0`).
 * **Unplug / Service Stop:** Removes `/dev/uinput` device — Unit Scroll LED turns **off** (`0, 0, 0`).
 
+---
 
+## ⚠️ Disclaimer
+> **Warning:** Use of this repository is at your own risk. The project developer accept no liability for hardware damage, malfunctions, or safety hazards resulting from replication.
+
+---
+
+## ☕ Support My Work
+If this open hardware project brings utility to you, consider supporting my design pipeline!
+
+[![Buy Me A Coffee](https://img.shields.io/badge/buy_me_a_coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/mark.birss)
 
 ```
 # 1. Clone your repository
